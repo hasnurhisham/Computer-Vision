@@ -1,7 +1,8 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 streamlit
 pillow
 numpy
-pandas
-torch --index-url https://download.pytorch.org/whl/cpu
-torchvision --index-url https://download.pytorch.org/whl/cpu
-tensorflow-cpu 
+matplotlib
+torch
+torchvision
+tensorflow-cpu
