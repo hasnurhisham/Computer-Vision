@@ -1,0 +1,7 @@
+streamlit
+pillow
+numpy
+pandas
+torch --index-url https://download.pytorch.org/whl/cpu
+torchvision --index-url https://download.pytorch.org/whl/cpu
+tensorflow-cpu 
