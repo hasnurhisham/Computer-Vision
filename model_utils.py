@@ -3,7 +3,6 @@ from pathlib import Path
 import numpy as np
 import streamlit as st
 from PIL import Image
-from torchvision import transforms
 
 PYTORCH_MODEL_NAMES = [
     "ResNet-18 (Fast, Lightweight)",
@@ -14,6 +13,8 @@ PYTORCH_MODEL_NAMES = [
 
 def get_lab_transforms(image: Image.Image) -> dict[str, tuple[Image.Image, tuple[int, ...]]]:
     """Applies torchvision transforms and returns PIL previews + tensor shapes."""
+    from torchvision import transforms
+
     to_tensor = transforms.ToTensor()
     transform_ops = {
         "Original (RGB)": transforms.Compose([]),
@@ -44,7 +45,6 @@ def load_pytorch_model(model_key: str):
     model = builder(weights=weights)
     model.eval()
     return model, weights.transforms(), weights.meta["categories"]
-
 
 @st.cache_resource(show_spinner=False)
 def load_custom_keras_model(h5_path: str = "model.h5"):
